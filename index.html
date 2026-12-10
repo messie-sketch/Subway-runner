@@ -91,6 +91,47 @@ document.addEventListener('keydown',e=>{
     }
 });
 
+let startX = 0;
+let startY = 0;
+
+canvas.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+});
+
+canvas.addEventListener("touchend", (e) => {
+
+    let endX = e.changedTouches[0].clientX;
+    let endY = e.changedTouches[0].clientY;
+
+    let dx = endX - startX;
+    let dy = endY - startY;
+
+    if (Math.abs(dx) > Math.abs(dy)) {
+
+        if (dx > 50 && lane < 2) {
+            lane++;
+        }
+
+        if (dx < -50 && lane > 0) {
+            lane--;
+        }
+
+    } else {
+
+        if (dy < -50 && !player.jumping) {
+            player.vy = -22;
+            player.jumping = true;
+        }
+
+        if (dy > 50 && !player.sliding) {
+            player.sliding = true;
+            player.slideTimer = 30;
+        }
+    }
+});
+
+
 function drawTrack(){
     ctx.fillStyle="#555";
     ctx.fillRect(canvas.width/2-250,0,500,canvas.height);
